@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 .ph{position:relative;overflow:hidden;background:#1b1d26}
 .ph::after{content:attr(data-l);position:absolute;left:16px;bottom:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
 .ph.lt::after{color:rgba(61,31,43,.5)}
-.grain::before{content:"";position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 
 /* hero */
@@ -215,7 +215,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 </header>
 
 <!-- HERO: to'liq ekran, markazda katta tishlar animatsiyasi -->
-<section class="hero grain">
+<section class="hero">
   <div class="glow"></div>
   <canvas id="heroAnim" aria-hidden="true"></canvas>
   <div class="shade"></div>
@@ -374,7 +374,7 @@ for(const s of [-1,1]){let acc=0;for(let k=0;k<7;k++){const cum=acc+TW[k]/2;acc+
   teeth.push({s,k,th:s*cum/SUM*1.55,w:TW[k],h:TH[k],
     dx:rnd(-.32,.32),dy:rnd(-.28,.22),rot:rnd(-.28,.28)*(k<5?1:.4)})}}
 let W=0,H=0,dpr=1;
-function size(){dpr=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+function size(){dpr=Math.min(3,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const seg=(t,a,b)=>cl((t-a)/(b-a));
 function toothPath(w,h){const r=w/2;c.beginPath();c.moveTo(-r*.78,0);c.lineTo(r*.78,0);
