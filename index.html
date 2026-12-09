@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Negina Zufarova — Ortodont · Dentista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#3d1f2b; --blue8:rgba(61,31,43,.8); --blue1:rgba(61,31,43,.07); --rose:#B98088;
+  --ink:#160c10; --paper:#fff; --mist:#F8F3F1; --lav:#F1E6E3; --terra:#A86A52;
+  --serif:"Libre Caslon Display", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--blue);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--rose)}
+h1,h2,h3{font-weight:400;letter-spacing:-.015em}
+.btn{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:13px 22px;border-radius:3px;background:var(--blue);color:#fff;transition:.25s}
+.btn:hover{background:#26121a}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue);border-radius:40px}
+.btn.light{background:#fff;color:var(--blue)}
+.check{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--terra);border:1px dashed var(--terra);padding:2px 7px;border-radius:20px;vertical-align:middle;margin-left:6px}
+body.clean .check{display:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:14px}
+.mono{font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-.04em}
+.logo-t{font-family:var(--serif);font-size:19px;line-height:1.05}
+.logo-t small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:4px;opacity:.75}
+.menu{display:flex;gap:30px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.menu a:hover{opacity:.6}
+.bar{background:var(--blue);color:#fff;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:9px}
+
+/* photo placeholders */
+.ph{position:relative;overflow:hidden;background:#1b1d26}
+.ph::after{content:attr(data-l);position:absolute;left:16px;bottom:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
+.ph.lt::after{color:rgba(61,31,43,.5)}
+.grain::before{content:"";position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+
+/* hero */
+.hero{height:calc(100vh - 110px);min-height:640px;position:relative;display:flex;align-items:flex-end;color:#fff;overflow:hidden;
+  background:radial-gradient(55% 60% at 50% 34%, #3e2a30 0%, #1b1014 58%, #0a0607 100%)}
+.hero .glow{position:absolute;left:20%;top:4%;width:60%;height:60%;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,255,255,.14), transparent);filter:blur(8px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero .shade{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(rgba(10,6,7,0),rgba(10,6,7,.88));pointer-events:none}
+.hero>.wrap{position:relative;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:64px}
+.hero-c{max-width:680px}
+.hero h1{font-size:64px;line-height:1.03;margin:0 0 18px}
+.hero p{font-size:18px;opacity:.85;max-width:500px;margin-bottom:28px}
+.facts{display:flex;gap:44px;text-align:right}
+.facts div{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.8}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:-.01em;text-transform:none;opacity:1;margin-bottom:4px}
+
+/* category tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:16px}
+.tile{position:relative;overflow:hidden;aspect-ratio:3/4.2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:42px;color:#fff;font-size:22px;letter-spacing:.04em;text-transform:uppercase;background:#111}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05) 40%,rgba(0,0,0,.6))}
+.tile:hover img,.tile:hover video{transform:scale(1.04)}
+.tile span{position:relative;z-index:2;text-align:center}
+.tile span small{display:block;font-size:11px;letter-spacing:.16em;opacity:.8;margin-top:6px}
+
+/* science */
+.sci{position:relative;padding:110px 0 120px;background:radial-gradient(70% 90% at 85% 40%, #f1e7e4 0%, #e7d8d4 45%, #e2d1cc 100%);overflow:hidden}
+.sci .orb{position:absolute;right:-6%;top:6%;width:52%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), rgba(255,255,255,.1) 40%, transparent 62%),
+  radial-gradient(circle at 60% 65%, rgba(61,31,43,.10), transparent 55%);border:1px solid rgba(255,255,255,.6)}
+.sci h2{font-size:64px;line-height:1.02;margin:14px 0 18px}
+.sci p.lead{max-width:540px;font-size:17px;margin-bottom:26px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:80px}
+.step{background:rgba(248,241,238,.9);backdrop-filter:blur(6px);padding:28px 26px 32px}
+.step:nth-child(2){margin-top:60px}.step:nth-child(3){margin-top:120px}
+.step .n{font-size:14px}
+.step h3{font-size:24px;margin:28px 0 12px}
+
+/* products */
+.prod{padding:110px 0;text-align:center}
+.prod h2{font-size:52px}
+.tabs{display:flex;justify-content:center;gap:24px;margin:16px 0 50px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.6}
+.tabs b{opacity:1;border-bottom:1px solid;padding-bottom:3px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+.cimg{position:relative;overflow:hidden;aspect-ratio:1/1.05;margin-bottom:22px;background:#eee}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.card:hover .cimg img{transform:scale(1.04)}
+.card .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.7}
+.card h3{font-size:22px;margin:8px 0 8px}
+.card p{font-size:14px;opacity:.85;min-height:66px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-top:1px solid var(--blue1);padding-top:16px}
+
+/* split / about */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:720px}
+.split .pimg{position:relative;min-height:620px;overflow:hidden;background:#1a1012}.split .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.split .ph{min-height:620px;background:linear-gradient(170deg,#2e1c21,#0f0809)}
+.split .txt{background:var(--lav);padding:100px 90px;display:flex;flex-direction:column;justify-content:center}
+.split h2{font-size:50px;line-height:1.05;margin:16px 0 22px}
+.split p{font-size:16px;margin-bottom:16px;max-width:520px}
+.list{list-style:none;margin:10px 0 26px}
+.list li{padding:12px 0;border-bottom:1px solid var(--blue1);display:flex;justify-content:space-between;font-size:15px}
+
+/* results */
+.res{padding:110px 0;background:var(--mist)}
+.res-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.res h2{font-size:52px}
+.ba{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ba .item{background:#fff}
+.ba .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ba figure{position:relative;overflow:hidden;aspect-ratio:3/2;background:#ddd}
+.ba figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba figure i{position:absolute;left:10px;top:10px;font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,.92);color:var(--blue);padding:4px 9px;border-radius:20px}
+.ba .cmp{position:relative;overflow:hidden;aspect-ratio:3/2;background:#ddd;user-select:none;touch-action:pan-y}
+.ba .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .cmp img.a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .cmp i{position:absolute;top:12px;font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,.92);color:var(--blue);padding:4px 9px;border-radius:20px;z-index:2;pointer-events:none}
+.ba .cmp .la{left:12px}.ba .cmp .lb{right:12px}
+.ba .cmp .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:rgba(255,255,255,.95);box-shadow:0 0 12px rgba(22,12,16,.35);z-index:2;pointer-events:none}
+.ba .cmp .hd::after{content:"\2039\2002\203A";position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.95);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;box-shadow:0 6px 18px rgba(22,12,16,.25)}
+.ba .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none}
+.ba .cmp input::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:100vh}
+.ba .cmp input:focus-visible+.hd,.ba .cmp:focus-within .hd{outline:none}
+.ba .cap{padding:16px 18px;font-size:13px;display:flex;justify-content:space-between}
+
+/* clinic */
+.clinic{padding:120px 0}
+.clinic-top{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+.clinic h2{font-size:56px;line-height:1.03;margin:14px 0 20px}
+.clinic .vid{position:relative;overflow:hidden;aspect-ratio:4/3;background:#e2d1cc}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clinic .vid .check{position:absolute;left:12px;bottom:12px;background:#fff;margin:0}
+.team{margin-top:90px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.doc .pimg{aspect-ratio:3/4;overflow:hidden;margin-bottom:14px}.doc .pimg img{width:100%;height:100%;object-fit:cover;object-position:45% 25%}
+.doc .ph{aspect-ratio:3/4;background:linear-gradient(175deg,#3a262c,#120a0c);filter:grayscale(1);margin-bottom:14px}
+.doc h3{font-size:18px}
+.doc p{font-size:13px;opacity:.75}
+
+/* faq */
+.faq{padding:110px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.faq h2{font-size:48px;line-height:1.05}
+details{border-bottom:1px solid var(--blue1);padding:22px 0}
+summary{cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;font-size:15px;opacity:.85;max-width:620px}
+
+/* form */
+.book{display:grid;grid-template-columns:1fr 1fr;background:var(--mist)}
+.book .vid{position:relative;overflow:hidden;min-height:640px;background:#0f0809}
+.book form{padding:90px 80px}
+.book h2{font-size:46px;line-height:1.05;margin:14px 0 14px}
+.book .sub{margin-bottom:34px;opacity:.85}
+.f{margin-bottom:18px}
+.f label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.f input,.f select{width:100%;padding:15px 16px;border:1px solid rgba(61,31,43,.25);background:#fff;font:inherit;color:var(--blue);border-radius:3px}
+.inc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 26px}
+.inc div{background:#fff;padding:14px;font-size:12px;border:1px solid var(--blue1)}
+.inc b{display:block;font-size:11px;opacity:.6;font-weight:600}
+
+/* footer */
+footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;font-size:14px}
+.fgrid h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+.fgrid p,.fgrid a{display:block;margin-bottom:8px;opacity:.85}
+.copy{margin-top:60px;display:flex;justify-content:space-between;font-size:12px;opacity:.6}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}.menu{display:none}
+  .hero{min-height:600px}.hero>.wrap{flex-direction:column;align-items:flex-start;gap:26px;padding-bottom:40px}
+  .hero-c{max-width:100%}.hero h1{font-size:34px}.hero p{font-size:16px}
+  .nav .btn{padding:10px 12px;font-size:10px}.logo-t small{display:none}.mono{font-size:32px}
+  .bar{font-size:9px;letter-spacing:.08em}.facts{text-align:left;gap:34px}.facts b{font-size:32px}
+  .sci h2,.prod h2,.res h2,.clinic h2{font-size:38px}
+  .tiles,.team{grid-template-columns:1fr 1fr}
+  .ba,.cards,.steps,.split,.clinic-top,.faq .wrap,.book,.fgrid{grid-template-columns:1fr}
+  .res-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .step:nth-child(n){margin-top:0}.split .txt,.book form{padding:60px 24px}
+  .book .vid{min-height:460px}
+}
+.fcta{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);z-index:60;display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
+  background:rgba(61,31,43,.42);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;
+  border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 10px 30px rgba(22,12,16,.18);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s,background .3s}
+.fcta.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.fcta.on.buzz{animation:buzz 5s ease-in-out infinite}
+.fcta:hover{background:rgba(61,31,43,.85);animation-play-state:paused}
+.fcta .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 rgba(185,128,136,.7);animation:ping 2.4s infinite}
+@keyframes buzz{0%,86%,100%{transform:translate(-50%,0) rotate(0)}88%{transform:translate(calc(-50% - 3px),0) rotate(-1.5deg)}90%{transform:translate(calc(-50% + 3px),0) rotate(1.5deg)}92%{transform:translate(calc(-50% - 2px),0) rotate(-1deg)}94%{transform:translate(calc(-50% + 2px),0) rotate(1deg)}96%{transform:translate(-50%,0) rotate(0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(185,128,136,.7)}80%,100%{box-shadow:0 0 0 10px rgba(185,128,136,0)}}
+@media (prefers-reduced-motion:reduce){.fcta.on.buzz,.fcta .dot{animation:none}}
+@media (max-width:700px){.fcta{bottom:18px;padding:13px 22px;font-size:11px}}
+</style>
+</head>
+<body>
+
+<div class="bar">Konsultatsiya: 3D tahlil · fotoprotokol · shaxsiy davolash rejasi</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="mono">NZ</span><span class="logo-t">Negina Zufarova<small>Ortodont · Dentista</small></span></a>
+    <nav class="menu">
+      <a href="#natijalar">Natijalar</a><a href="#muolajalar">Muolajalar</a><a href="#usul">Usul</a><a href="#klinika">Klinika</a><a href="#yozilish">Yozilish</a>
+    </nav>
+    <a class="btn" href="#yozilish">Konsultatsiya</a>
+  </div>
+</header>
+
+<!-- HERO: to'liq ekran, markazda katta tishlar animatsiyasi -->
+<section class="hero grain">
+  <div class="glow"></div>
+  <canvas id="heroAnim" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="hero-c">
+      <h1>Muammoli tishdan<br>go'zal tabassumgacha</h1>
+      <p>Breket, vinir va sirkoniy tojlar — har bir bemor uchun shaxsiy davolash rejasi.</p>
+      <a class="btn light" href="#yozilish">Konsultatsiyaga yozilish</a>
+    </div>
+    <div class="facts">
+      <div><b>19 yil</b>tajriba</div>
+      <div><b>10 000+</b>davolangan bemor</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS: haqiqiy oldin/keyin -->
+<section class="res" id="natijalar"><div class="wrap">
+  <div class="res-head"><div><div class="eyebrow">Oldin / keyin · haqiqiy bemorlar</div><h2>Natijalar</h2></div><span class="check">muolaja nomlarini tasdiqlash</span></div>
+  <div class="ba">
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p1-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p1-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Vinirlar</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p4-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p4-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Sirkoniy tojlar</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p2-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p2-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Tishlarni tekislash</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p7-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p7-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Sirkoniy tojlar</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p3-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p3-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Tishlarni tekislash</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p5-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p5-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Sirkoniy tojlar</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p6-keyin.jpg" alt="Jarayonda" loading="lazy"><img class="a" src="img/p6-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Jarayonda</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va jarayonda solishtirish"></div><div class="cap">Breket tizimi</div></div>
+    <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p8-keyin.jpg" alt="Jarayonda" loading="lazy"><img class="a" src="img/p8-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Jarayonda</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va jarayonda solishtirish"></div><div class="cap">Keramik breket</div></div>
+  </div>
+</div></section>
+
+<!-- CATEGORY TILES -->
+<section class="tiles">
+  <a class="tile" href="#muolajalar"><img src="img/breket.jpg" alt="Breket"><span>Breketlar<small>Tishlarni tekislash</small></span></a>
+  <a class="tile" href="#muolajalar"><img src="img/p1-keyin.jpg" alt=""><span>Vinirlar<small>Estetik tabassum</small></span></a>
+  <a class="tile" href="#muolajalar"><img src="img/p7-keyin.jpg" alt=""><span>Sirkoniy tojlar<small>Mustahkam va tabiiy</small></span></a>
+  <a class="tile" href="#natijalar"><img src="img/p3-keyin.jpg" alt=""><span>Natijalar<small>Oldin / keyin</small></span></a>
+</section>
+
+<!-- SCIENCE / METHOD -->
+<section class="sci" id="usul">
+  <div class="orb"></div>
+  <div class="wrap" style="position:relative">
+    <h2>Usulimiz<br>o'ziga xos</h2>
+    <p class="lead">Davolashdan oldin tishlaringiz, jag' va yuz proporsiyalarini to'liq o'rganamiz. Taxmin emas — o'lchov.</p>
+    <a class="btn" href="#yozilish">Konsultatsiyaga yozilish</a>
+    <div class="steps">
+      <div class="step"><div class="n">01.</div><h3>3D tahlil</h3><p>CBCT va skaner orqali tish ildizlari, suyak va tishlam holati millimetrgacha o'rganiladi.</p></div>
+      <div class="step"><div class="n">02.</div><h3>Fotoprotokol</h3><p>Yuz va tabassum professional suratga olinadi — davolanish natijasi shu nuqtaga nisbatan o'lchanadi.</p></div>
+      <div class="step"><div class="n">03.</div><h3>Davolash va nazorat</h3><p>Har bir tashrifda natija fotoprotokol bilan solishtiriladi — davolanishni shifokor boshidan oxirigacha o'zi olib boradi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section class="prod" id="muolajalar"><div class="wrap">
+  <h2>Muolajalar</h2>
+  <div class="tabs"><span>Ortodontiya</span><span>Estetika</span><span>Protezlash</span></div>
+  <div class="cards">
+    <div class="card"><div class="cimg"><img src="img/p6-keyin.jpg" alt="Breket" loading="lazy"></div>
+      <div class="tag">Ortodontiya</div><h3>Breket tizimlari</h3>
+      <p>Metall va keramik breketlar — qiyshiq tishlar va noto'g'ri tishlamni bosqichma-bosqich tekislaydi.</p>
+      <div class="row"><a class="btn ghost" href="#yozilish">Konsultatsiya</a></div></div>
+    <div class="card"><div class="cimg"><img src="img/vinir-ideal.jpg" alt="Vinir" loading="lazy"></div>
+      <div class="tag">Estetika</div><h3>Vinirlar</h3>
+      <p>Tish shakli va rangini o'zgartiradigan yupqa qoplamalar — tabiiy ko'rinishdagi oq tabassum.</p>
+      <div class="row"><a class="btn ghost" href="#yozilish">Konsultatsiya</a></div></div>
+    <div class="card"><div class="cimg"><img src="img/p4-keyin.jpg" alt="Sirkoniy toj" loading="lazy"></div>
+      <div class="tag">Protezlash</div><h3>Sirkoniy tojlar</h3>
+      <p>Mustahkam, metallsiz tojlar — shikastlangan tishlarni tiklaydi va tabiiy tish rangida bo'ladi.</p>
+      <div class="row"><a class="btn ghost" href="#yozilish">Konsultatsiya</a></div></div>
+  </div>
+</div></section>
+
+<!-- ABOUT NEGINA -->
+<section class="split">
+  <div class="pimg"><img src="img/negina-portret.jpg" alt="Dr. Negina Zufarova" loading="lazy"></div>
+  <div class="txt">
+    <div class="eyebrow">Shifokor haqida</div>
+    <h2>Negina<br>Shuxratovna Zufarova</h2>
+    <p>Ortodont. 19 yildan beri tish va tabassumni to'g'rilash bilan shug'ullanadi. Har bir bemorning davolanishini boshidan oxirigacha shaxsan o'zi olib boradi.</p>
+    <ul class="list">
+      <li><span>Mutaxassislik</span><span>Ortodontiya</span></li>
+      <li><span>Tajriba</span><span>19 yil</span></li>
+      <li><span>Davolangan bemorlar</span><span>10 000+</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLINIC -->
+<section class="clinic" id="klinika"><div class="wrap">
+  <div class="clinic-top">
+    <div>
+      <div class="eyebrow">Klinika</div>
+      <h2>Dentista —<br>professional stomatologiya</h2>
+      <p style="max-width:520px;margin-bottom:26px">Ortodontiya, implantatsiya, davolash va bolalar stomatologiyasi bir joyda. Davolanishingizning har bir bosqichi bitta jamoa nazoratida.</p>
+      <a class="btn" href="#yozilish">Klinikaga yozilish</a>
+    </div>
+    <div class="vid"><video autoplay muted loop playsinline poster="video/klinika.jpg" src="video/klinika.mp4"></video><span class="check">stok video — klinikaning o'z videosi bilan almashtirish</span></div>
+  </div>
+  <div class="team">
+    <div class="doc"><div class="pimg"><img src="img/negina-jamoa.jpg" alt="Negina Shuxratovna" loading="lazy"></div><h3>Negina Shuxratovna</h3><p>Ortodont · 19 yil</p></div>
+    <div class="doc"><div class="ph grain" data-l="Foto"></div><h3>Lazizbek Jumaniyazov</h3><p>Implantolog-jarroh · 6 yil</p></div>
+    <div class="doc"><div class="ph grain" data-l="Foto"></div><h3>Gulbahor Olimova</h3><p>Terapevt · 5 yil</p></div>
+    <div class="doc"><div class="ph grain" data-l="Foto"></div><h3>Ikkinchi ortodont</h3><p>Ortodont <span class="check">ism kerak</span></p></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq"><div class="wrap">
+  <h2>Ko'p<br>so'raladigan<br>savollar</h2>
+  <div>
+    <details open><summary>Breket necha yoshdan qo'yiladi?</summary><p>Yosh chegarasi yo'q — muhimi tish va milklar sog'lom bo'lishi. Bolalarda birinchi ko'rik 6–7 yoshda tavsiya etiladi.</p></details>
+    <details><summary>Davolanish qancha davom etadi?</summary><p>Odatda 12 oydan 24 oygacha. Aniq muddat 3D tahlildan keyin aytiladi.</p></details>
+    <details><summary>Breket og'riqlimi?</summary><p>Birinchi kunlarda yengil noqulaylik bo'ladi, keyin organizm tez moslashadi.</p></details>
+    <details><summary>Narxi qancha?</summary><p>Narx tishlar holati va tanlangan muolajaga bog'liq. Aniq narx konsultatsiyada, 3D tahlildan keyin aytiladi.</p></details>
+    <details><summary>Boshqa shahardan kelsam bo'ladimi?</summary><p>Ha. Viloyatlardan keladigan bemorlar uchun tashriflar jadvali alohida tuziladi.</p></details>
+  </div>
+</div></section>
+
+<!-- BOOKING -->
+<section class="book" id="yozilish">
+  <div class="vid"><video autoplay muted loop playsinline poster="video/asboblar.jpg" src="video/asboblar.mp4"></video></div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Rahmat! Administrator bog\'lanadi';">
+    <div class="eyebrow">Birinchi qadam</div>
+    <h2>Konsultatsiyaga<br>yozilish</h2>
+    <p class="sub">Administrator 15 daqiqa ichida qo'ng'iroq qiladi.</p>
+    <div class="inc"><div><b>01</b>3D tahlil</div><div><b>02</b>Fotoprotokol</div></div>
+    <div class="f"><label>Ismingiz</label><input placeholder="Ism"></div>
+    <div class="f"><label>Telefon</label><input placeholder="+998 __ ___ __ __"></div>
+    <div class="f"><label>Qaysi muolaja</label><select><option>Breket</option><option>Vinir</option><option>Sirkoniy toj</option><option>Bilmayman — maslahat kerak</option></select></div>
+    <div class="f"><label>Shahar</label><select><option>Toshkent</option><option>Qo'qon</option><option>Boshqa viloyat</option></select></div>
+    <button class="btn" style="border:0;cursor:pointer;width:100%;padding:17px">Yuborish</button>
+  </form>
+</section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#"><span class="mono">NZ</span><span class="logo-t">Negina Zufarova<small>Ortodont · Dentista</small></span></a></div>
+    <div><h4>Manzil</h4><p>Zulfiya Xonim ko'chasi 34,<br>Shayxontohur tumani, Toshkent <span class="check">Tashkent City?</span></p></div>
+    <div><h4>Aloqa</h4><a href="#">+998 88 003 03 30 <span class="check">qaysi raqam?</span></a><a href="#">+998 90 186 55 05</a><a href="#">Instagram · @negina_dentista</a></div>
+    <div><h4>Bo'limlar</h4><a href="#natijalar">Natijalar</a><a href="#muolajalar">Muolajalar</a><a href="#klinika">Klinika</a><a href="#yozilish">Yozilish</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Dr. Negina Zufarova · Dentista</span><span>UZ · RU</span></div>
+</div></footer>
+
+<button class="toggle" onclick="document.body.classList.toggle('clean');this.textContent=document.body.classList.contains('clean')?'Belgilarni ko\'rsatish':'Toza ko\'rinish'">Toza ko'rinish</button>
+<script>
+/* Hero: breket qo'yilib, tishlar tekislanadigan 12 soniyalik loop */
+(function(){
+const cv=document.getElementById('heroAnim');if(!cv)return;const c=cv.getContext('2d');
+const TW=[1,.8,.85,.8,.8,1.1,1.1],TH=[1.25,1.1,1.25,1,.95,.9,.85],SUM=TW.reduce((a,b)=>a+b,0);
+let seed=7;const rnd=(a,b)=>{seed=(seed*16807)%2147483647;return a+(b-a)*(seed/2147483647)};
+const teeth=[];
+for(const s of [-1,1]){let acc=0;for(let k=0;k<7;k++){const cum=acc+TW[k]/2;acc+=TW[k];
+  teeth.push({s,k,th:s*cum/SUM*1.55,w:TW[k],h:TH[k],
+    dx:rnd(-.32,.32),dy:rnd(-.28,.22),rot:rnd(-.28,.28)*(k<5?1:.4)})}}
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function toothPath(w,h){const r=w/2;c.beginPath();c.moveTo(-r*.78,0);c.lineTo(r*.78,0);
+  c.bezierCurveTo(r*1.02,h*.25,r*1.02,h*.7,r*.92,h*.93);c.quadraticCurveTo(r*.85,h*1.02,r*.55,h*1.01);
+  c.quadraticCurveTo(0,h*1.05,-r*.55,h*1.01);c.quadraticCurveTo(-r*.85,h*1.02,-r*.92,h*.93);
+  c.bezierCurveTo(-r*1.02,h*.7,-r*1.02,h*.25,-r*.78,0);c.closePath()}
+function scene(t,mobile){
+  const A=ease(seg(t,0,1.5))*(1-ease(seg(t,11,12)));
+  const m=1-ease(seg(t,5.5,9)),wireP=ease(seg(t,3,6)),yaw=Math.sin(t*.25)*.25;
+  const U=mobile?Math.min(W*.085,H*.07):Math.min(W*.075,H*.13);
+  const cx=W*.5,cy=mobile?H*.27:H*.34;
+  const Rx=U*5.2,Rz=U*4.2,F=U*16,glX=cx-Rx*1.4+Rx*2.8*ease(seg(t,9,11));
+  const P=teeth.map(o=>{const X=Rx*Math.sin(o.th)+o.dx*U*m,Zc=Rz*(1-Math.cos(o.th))-Rz*.5;
+    const x2=X*Math.cos(yaw)-Zc*Math.sin(yaw),z2=X*Math.sin(yaw)+Zc*Math.cos(yaw)+Rz*.5,p=F/(F+z2);
+    const face=Math.max(.28,Math.abs(Math.cos(o.th+yaw)));
+    const lift=U*.45*Math.pow(o.k/6,1.4);
+    const w=U*o.w*face*p,h=U*1.45*o.h*p,sx=cx+x2*p,sy=cy+(-U*.95-lift+o.dy*U*m)*p,r=o.rot*m;
+    return{o,sx,sy,w,h,r,z2,p,face,bx:sx-Math.sin(r)*h*.5,by:sy+Math.cos(r)*h*.5}});
+  /* raqamli reja: polda yoy */
+  c.save();c.globalAlpha=A*.35;c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([2,6]);c.lineWidth=1;
+  c.beginPath();for(let i=0;i<=60;i++){const th=-1.6+3.2*i/60,X=Rx*1.15*Math.sin(th),Zc=Rz*1.1*(1-Math.cos(th))-Rz*.5;
+    const x2=X*Math.cos(yaw)-Zc*Math.sin(yaw),z2=X*Math.sin(yaw)+Zc*Math.cos(yaw)+Rz*.5,p=F/(F+z2);
+    const X2=cx+x2*p,Y2=cy+U*1.35*p;i?c.lineTo(X2,Y2):c.moveTo(X2,Y2)}c.stroke();c.restore();
+  const order=[...P].sort((a,b)=>b.z2-a.z2);
+  const draw=(refl)=>{
+   for(const q of order){c.save();c.translate(q.sx,q.sy);c.rotate(q.r);
+    toothPath(q.w,q.h);
+    let g=c.createLinearGradient(0,0,0,q.h);g.addColorStop(0,'#cdbb9c');g.addColorStop(.35,'#efe7d8');g.addColorStop(.85,'#fbf8f1');g.addColorStop(1,'#dfe6ee');
+    c.fillStyle=g;c.fill();c.save();c.clip();
+    g=c.createLinearGradient(-q.w/2,0,q.w/2,0);const sh=.55-.35*q.face;
+    g.addColorStop(0,`rgba(20,22,35,${sh})`);g.addColorStop(.35,'rgba(0,0,0,0)');g.addColorStop(.75,'rgba(255,255,255,.12)');g.addColorStop(1,`rgba(20,22,35,${sh*.8})`);
+    c.fillStyle=g;c.fillRect(-q.w,0,q.w*2,q.h*1.1);
+    const gl=Math.exp(-Math.pow((q.sx-glX)/(U*1.1),2));
+    if(gl>.01){c.fillStyle=`rgba(255,246,230,${.55*gl})`;c.fillRect(-q.w,0,q.w*2,q.h*1.1)}
+    c.restore();
+    /* breket */
+    const bi=q.o.k,pop=seg(t,1.5+bi*.32,1.5+bi*.32+.45);
+    if(pop>0&&!refl){const sc=pop<1?Math.sin(pop*Math.PI*.5)*(1+.25*Math.sin(pop*Math.PI)):1;
+      const bw=Math.max(U*.2*q.p,q.w*.42)*sc,bh=U*.34*q.p*sc;c.translate(0,q.h*.5);
+      g=c.createLinearGradient(0,-bh/2,0,bh/2);g.addColorStop(0,'#eef1f6');g.addColorStop(.45,'#c9ced8');g.addColorStop(1,'#6f7789');
+      c.fillStyle=g;c.beginPath();c.roundRect(-bw/2,-bh/2,bw,bh,bh*.22);c.fill();
+      c.fillStyle='rgba(40,44,60,.55)';c.fillRect(-bw/2,-bh*.09,bw,bh*.18)}
+    c.restore()}};
+  c.globalAlpha=A;draw(false);
+  /* aks */
+  c.save();c.globalAlpha=A*.07;c.translate(0,(cy+U*1.1)*2);c.scale(1,-1);draw(true);c.restore();
+  /* sim */
+  if(wireP>0){const L=P.filter(q=>q.o.s<0).sort((a,b)=>a.o.k-b.o.k),R=P.filter(q=>q.o.s>0).sort((a,b)=>a.o.k-b.o.k);
+    const mid={bx:(L[0].bx+R[0].bx)/2,by:(L[0].by+R[0].by)/2};
+    c.save();c.globalAlpha=A;c.lineCap='round';c.lineJoin='round';
+    for(const half of [L,R]){const pts=[mid,...half],n=pts.length-1,end=wireP*n;
+      c.beginPath();c.moveTo(mid.bx,mid.by);
+      for(let i=0;i<n&&i<end;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n,i+2)];
+        const lim=Math.min(1,end-i);for(let j=1;j<=10;j++){const u=j/10*lim,u2=u*u,u3=u2*u;
+          const f=(a,b,cc,d)=>.5*(2*b+(-a+cc)*u+(2*a-5*b+4*cc-d)*u2+(-a+3*b-3*cc+d)*u3);
+          c.lineTo(f(p0.bx,p1.bx,p2.bx,p3.bx),f(p0.by,p1.by,p2.by,p3.by))}}
+      c.shadowColor='rgba(255,150,70,.9)';c.shadowBlur=U*.35;c.strokeStyle='#ffd9b0';c.lineWidth=Math.max(1.2,U*.045);c.stroke()}
+    c.restore()}
+  c.globalAlpha=1;
+}
+let t0=performance.now(),run=true,raf=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){const t=((now-t0)/1000)%12;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  const mob=W<900;if(mob){c.save();c.globalAlpha=1}scene(still?9.6:t,mob);if(mob)c.restore();
+  if(run&&!still)raf=requestAnimationFrame(frame)}
+size();addEventListener('resize',()=>{size();if(still)frame(0)});
+if(!c.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;raf=requestAnimationFrame(frame)}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(cv);
+raf=requestAnimationFrame(frame);
+window.__heroAt=t=>{t0=performance.now()-t*1000};
+})();
+</script>
+<a class="fcta" id="fcta" href="#yozilish"><span class="dot"></span>Qabulga yozilish</a>
+<script>(function(){var b=document.getElementById('fcta'),h=document.querySelector('.hero'),k=document.getElementById('yozilish');
+function u(){var y=scrollY,hb=h?h.offsetHeight*.7:400,kt=k?k.getBoundingClientRect().top:9e9;var on=y>hb&&kt>innerHeight*.6;b.classList.toggle('on',on);}
+addEventListener('scroll',u,{passive:true});u();setTimeout(function(){b.classList.add('buzz')},1500);})();</script>
+<script>document.querySelectorAll('.cmp input').forEach(function(i){var c=i.parentNode;function u(){c.style.setProperty('--x',i.value+'%')}i.addEventListener('input',u);
+var d=false;function m(e){var r=c.getBoundingClientRect();i.value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));u();}
+c.addEventListener('pointerdown',function(e){d=true;m(e);});addEventListener('pointermove',function(e){if(d)m(e)});addEventListener('pointerup',function(){d=false});addEventListener('pointercancel',function(){d=false});});</script>
+</body>
+</html>
