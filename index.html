@@ -253,10 +253,10 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 
 <!-- CATEGORY TILES -->
 <section class="tiles">
-  <a class="tile" href="#muolajalar"><img src="img/breket.jpg" alt="Breket"><span>Breketlar<small>Tishlarni tekislash</small></span></a>
-  <a class="tile" href="#muolajalar"><img src="img/p1-keyin.jpg" alt=""><span>Vinirlar<small>Estetik tabassum</small></span></a>
-  <a class="tile" href="#muolajalar"><img src="img/p7-keyin.jpg" alt=""><span>Sirkoniy tojlar<small>Mustahkam va tabiiy</small></span></a>
-  <a class="tile" href="#natijalar"><img src="img/p3-keyin.jpg" alt=""><span>Natijalar<small>Oldin / keyin</small></span></a>
+  <a class="tile" href="#muolajalar"><img src="img/breket.jpg" alt="Breket" loading="lazy"><span>Breketlar<small>Tishlarni tekislash</small></span></a>
+  <a class="tile" href="#muolajalar"><img src="img/p1-keyin.jpg" alt="" loading="lazy"><span>Vinirlar<small>Estetik tabassum</small></span></a>
+  <a class="tile" href="#muolajalar"><img src="img/p7-keyin.jpg" alt="" loading="lazy"><span>Sirkoniy tojlar<small>Mustahkam va tabiiy</small></span></a>
+  <a class="tile" href="#natijalar"><img src="img/p3-keyin.jpg" alt="" loading="lazy"><span>Natijalar<small>Oldin / keyin</small></span></a>
 </section>
 
 <!-- SCIENCE / METHOD -->
@@ -318,7 +318,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
       <p style="max-width:520px;margin-bottom:26px">Ortodontiya, implantatsiya, davolash va bolalar stomatologiyasi bir joyda. Davolanishingizning har bir bosqichi bitta jamoa nazoratida.</p>
       <a class="btn" href="#yozilish">Klinikaga yozilish</a>
     </div>
-    <div class="vid"><video autoplay muted loop playsinline poster="video/klinika.jpg" src="video/klinika.mp4"></video></div>
+    <div class="vid"><video muted loop playsinline preload="none" poster="video/klinika.jpg" data-src="video/klinika.mp4"></video></div>
   </div>
   <div class="team">
     <div class="doc"><div class="pimg"><img src="img/negina-jamoa.jpg" alt="Negina Shuxratovna" loading="lazy"></div><h3>Negina Shuxratovna</h3><p>Ortodont · 19 yil</p></div>
@@ -341,7 +341,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 
 <!-- BOOKING -->
 <section class="book" id="yozilish">
-  <div class="vid"><video autoplay muted loop playsinline poster="video/asboblar.jpg" src="video/asboblar.mp4"></video></div>
+  <div class="vid"><video muted loop playsinline preload="none" poster="video/asboblar.jpg" data-src="video/asboblar.mp4"></video></div>
   <form id="lead" novalidate>
     <div class="eyebrow">Birinchi qadam · bepul</div>
     <h2>Konsultatsiyaga<br>yozilish</h2>
@@ -356,7 +356,39 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
     <button class="btn" type="submit" style="border:0;cursor:pointer;width:100%;padding:17px">Yuborish</button>
     <p class="note">«Yuborish»ni bossangiz, klinika siz bilan bog'lanishi uchun ism va telefoningiz saqlanishiga rozilik bildirasiz.</p>
   </form>
-  <div class="done" id="l-done" tabindex="-1" hidden><div class="eyebrow">Qabul qilindi</div><h2>Rahmat, <span></span>!</h2><p class="sub">Administrator siz bilan bog'lanadi. Shoshilinch bo'lsa, o'zingiz qo'ng'iroq qiling: <a href="tel:+998880030330">+998 88 003 03 30</a></p></div>
+  <div class="done" id="l-done" tabindex="-1" hidden><div class="eyebrow">Qabul qilindi</div>
+<script>
+/* Yozilish formasi: lid CRM'ga va Telegram guruhga tushadi. Kalit ochiq (anon), maxfiy ma'lumot emas. */
+(function () {
+  var URL_ = 'https://abulcpkgedlwsloxgjsm.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFidWxjcGtnZWRsd3Nsb3hnanNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NTE0MDQsImV4cCI6MjExMTUyNzQwNH0.zIR1Yil8Wm_RCFcN-g2w5qbovkwRgZ-8cT4kJSeQ89s';
+  var f = document.getElementById('lead'); if (!f) return;
+  var msg = document.getElementById('l-msg'), done = document.getElementById('l-done'), btn = f.querySelector('button');
+  var CALL = 'Yuborilmadi. Qayta urinib ko\'ring yoki qo\'ng\'iroq qiling: <a href="tel:+998880030330">+998 88 003 03 30</a>';
+  function digits(v) { var d = v.replace(/\D/g, ''); return d.length === 9 ? '998' + d : d; }
+  function bad(name, text) { var i = f.elements[name]; i.classList.add('bad'); i.setAttribute('aria-invalid', 'true'); msg.textContent = text; i.focus(); }
+  f.addEventListener('input', function (e) { e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); msg.textContent = ''; });
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault(); if (btn.disabled) return;
+    var v = {}; ['name', 'phone', 'service', 'city', 'website'].forEach(function (k) { v[k] = f.elements[k].value.trim(); });
+    var d = digits(v.phone);
+    if (v.name.length < 2) return bad('name', 'Ismingizni yozing');
+    if ((d.indexOf('998') === 0 && d.length !== 12) || d.length < 10 || d.length > 15) return bad('phone', 'Telefon raqamini to\'liq yozing, masalan: 90 123 45 67');
+    v.phone = '+' + d; btn.disabled = true; btn.textContent = 'Yuborilmoqda…'; msg.textContent = '';
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 15000), r = null;
+    try {
+      var x = await fetch(URL_ + '/rest/v1/rpc/site_lead', { method: 'POST', signal: stop.signal,
+        headers: { 'content-type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify({ p_site: 'negina', p_form: v }) });
+      if (x.ok) r = await x.json();
+    } catch (err) { /* pastda xabar chiqadi */ }
+    clearTimeout(t);
+    if (r && r.ok) { done.querySelector('span').textContent = v.name; f.hidden = true; done.hidden = false; done.focus(); return; }
+    btn.disabled = false; btn.textContent = 'Yuborish';
+    if (r && r.error === 'name') return bad('name', 'Ismingizni yozing');
+    if (r && r.error === 'phone') return bad('phone', 'Telefon raqamini tekshiring');
+    msg.innerHTML = CALL;
+  });
+})();
+</script><h2>Rahmat, <span></span>!</h2><p class="sub">Administrator siz bilan bog'lanadi. Shoshilinch bo'lsa, o'zingiz qo'ng'iroq qiling: <a href="tel:+998880030330">+998 88 003 03 30</a></p></div>
 </section>
 
 <footer><div class="wrap">
@@ -459,6 +491,7 @@ addEventListener('scroll',u,{passive:true});u();setTimeout(function(){b.classLis
 <script>document.querySelectorAll('.cmp input').forEach(function(i){var c=i.parentNode;function u(){c.style.setProperty('--x',i.value+'%')}i.addEventListener('input',u);
 var d=false;function m(e){var r=c.getBoundingClientRect();i.value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));u();}
 c.addEventListener('pointerdown',function(e){d=true;m(e);});addEventListener('pointermove',function(e){if(d)m(e)});addEventListener('pointerup',function(){d=false});addEventListener('pointercancel',function(){d=false});});</script>
-<script src="lead.js" defer></script>
+<script>/* video faqat ko'ringanda yuklanadi */
+document.querySelectorAll('video[data-src]').forEach(function(v){new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();v.src=v.dataset.src;v.play().catch(function(){})},{rootMargin:'200px'}).observe(v)});</script>
 </body>
 </html>
