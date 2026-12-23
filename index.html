@@ -27,8 +27,6 @@ h1,h2,h3{font-weight:400;letter-spacing:-.015em}
 .btn:hover{background:#26121a}
 .btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue);border-radius:40px}
 .btn.light{background:#fff;color:var(--blue)}
-.check{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--terra);border:1px dashed var(--terra);padding:2px 7px;border-radius:20px;vertical-align:middle;margin-left:6px}
-body.clean .check{display:none}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:#fff}
@@ -136,9 +134,8 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 .clinic h2{font-size:56px;line-height:1.03;margin:14px 0 20px}
 .clinic .vid{position:relative;overflow:hidden;aspect-ratio:4/3;background:#e2d1cc}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.clinic .vid .check{position:absolute;left:12px;bottom:12px;background:#fff;margin:0}
 .team{margin-top:90px}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .doc .pimg{aspect-ratio:3/4;overflow:hidden;margin-bottom:14px}.doc .pimg img{width:100%;height:100%;object-fit:cover;object-position:45% 25%}
 .doc .ph{aspect-ratio:3/4;background:linear-gradient(175deg,#3a262c,#120a0c);filter:grayscale(1);margin-bottom:14px}
 .doc h3{font-size:18px}
@@ -167,6 +164,13 @@ details p{margin-top:12px;font-size:15px;opacity:.85;max-width:620px}
 .inc div{background:#fff;padding:14px;font-size:12px;border:1px solid var(--blue1)}
 .inc b{display:block;font-size:11px;opacity:.6;font-weight:600}
 
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{color:#a3282f;font-size:14px;margin:0 0 12px}.msg:empty{display:none}.msg a{text-decoration:underline}
+.note{font-size:12px;opacity:.65;margin-top:14px}
+.f .bad{border-color:#a3282f}
+.done{padding:90px 80px;align-self:center;outline:0}.done[hidden]{display:none}.done a{text-decoration:underline;white-space:nowrap}
+.ini{display:flex;align-items:center;justify-content:center}.ini b{font-size:54px;font-weight:400;color:rgba(255,255,255,.35);letter-spacing:.06em}.ini::after{display:none}
+
 /* footer */
 footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;font-size:14px}
@@ -184,7 +188,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
   .tiles,.team{grid-template-columns:1fr 1fr}
   .ba,.cards,.steps,.split,.clinic-top,.faq .wrap,.book,.fgrid{grid-template-columns:1fr}
   .res-head{flex-direction:column;align-items:flex-start;gap:10px}
-  .step:nth-child(n){margin-top:0}.split .txt,.book form{padding:60px 24px}
+  .step:nth-child(n){margin-top:0}.split .txt,.book form,.done{padding:60px 24px}
   .book .vid{min-height:460px}
 }
 .fcta{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);z-index:60;display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
@@ -203,7 +207,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 </head>
 <body>
 
-<div class="bar">Konsultatsiya: 3D tahlil · fotoprotokol · shaxsiy davolash rejasi</div>
+<div class="bar">Birinchi konsultatsiya bepul: shifokor ko'rigi va maslahat</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#"><span class="mono">NZ</span><span class="logo-t">Negina Zufarova<small>Ortodont · Dentista</small></span></a>
@@ -234,7 +238,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 
 <!-- RESULTS: haqiqiy oldin/keyin -->
 <section class="res" id="natijalar"><div class="wrap">
-  <div class="res-head"><div><div class="eyebrow">Oldin / keyin · haqiqiy bemorlar</div><h2>Natijalar</h2></div><span class="check">muolaja nomlarini tasdiqlash</span></div>
+  <div class="res-head"><div><div class="eyebrow">Oldin / keyin · haqiqiy bemorlar</div><h2>Natijalar</h2></div></div>
   <div class="ba">
     <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p1-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p1-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Vinirlar</div></div>
     <div class="item"><div class="cmp" style="--x:50%"><img class="b" src="img/p4-keyin.jpg" alt="Keyin" loading="lazy"><img class="a" src="img/p4-oldin.jpg" alt="Oldin" loading="lazy"><i class="la">Oldin</i><i class="lb">Keyin</i><span class="hd"></span><input type="range" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Oldin va keyin solishtirish"></div><div class="cap">Sirkoniy tojlar</div></div>
@@ -314,13 +318,12 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
       <p style="max-width:520px;margin-bottom:26px">Ortodontiya, implantatsiya, davolash va bolalar stomatologiyasi bir joyda. Davolanishingizning har bir bosqichi bitta jamoa nazoratida.</p>
       <a class="btn" href="#yozilish">Klinikaga yozilish</a>
     </div>
-    <div class="vid"><video autoplay muted loop playsinline poster="video/klinika.jpg" src="video/klinika.mp4"></video><span class="check">stok video — klinikaning o'z videosi bilan almashtirish</span></div>
+    <div class="vid"><video autoplay muted loop playsinline poster="video/klinika.jpg" src="video/klinika.mp4"></video></div>
   </div>
   <div class="team">
     <div class="doc"><div class="pimg"><img src="img/negina-jamoa.jpg" alt="Negina Shuxratovna" loading="lazy"></div><h3>Negina Shuxratovna</h3><p>Ortodont · 19 yil</p></div>
-    <div class="doc"><div class="ph grain" data-l="Foto"></div><h3>Lazizbek Jumaniyazov</h3><p>Implantolog-jarroh · 6 yil</p></div>
-    <div class="doc"><div class="ph grain" data-l="Foto"></div><h3>Gulbahor Olimova</h3><p>Terapevt · 5 yil</p></div>
-    <div class="doc"><div class="ph grain" data-l="Foto"></div><h3>Ikkinchi ortodont</h3><p>Ortodont <span class="check">ism kerak</span></p></div>
+    <div class="doc"><div class="ph grain ini"><b>LJ</b></div><h3>Lazizbek Jumaniyazov</h3><p>Implantolog-jarroh · 6 yil</p></div>
+    <div class="doc"><div class="ph grain ini"><b>GO</b></div><h3>Gulbahor Olimova</h3><p>Terapevt · 5 yil</p></div>
   </div>
 </div></section>
 
@@ -331,7 +334,7 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
     <details open><summary>Breket necha yoshdan qo'yiladi?</summary><p>Yosh chegarasi yo'q — muhimi tish va milklar sog'lom bo'lishi. Bolalarda birinchi ko'rik 6–7 yoshda tavsiya etiladi.</p></details>
     <details><summary>Davolanish qancha davom etadi?</summary><p>Odatda 12 oydan 24 oygacha. Aniq muddat 3D tahlildan keyin aytiladi.</p></details>
     <details><summary>Breket og'riqlimi?</summary><p>Birinchi kunlarda yengil noqulaylik bo'ladi, keyin organizm tez moslashadi.</p></details>
-    <details><summary>Narxi qancha?</summary><p>Narx tishlar holati va tanlangan muolajaga bog'liq. Aniq narx konsultatsiyada, 3D tahlildan keyin aytiladi.</p></details>
+    <details><summary>Narxi qancha?</summary><p>Narx tishlar holati va tanlangan muolajaga bog'liq. Birinchi konsultatsiya bepul: shifokor tishlaringizni ko'rib, maslahat beradi. Aniq reja uchun 3D tahlil kerak bo'lsa, u alohida va oldindan aytiladi.</p></details>
     <details><summary>Boshqa shahardan kelsam bo'ladimi?</summary><p>Ha. Viloyatlardan keladigan bemorlar uchun tashriflar jadvali alohida tuziladi.</p></details>
   </div>
 </div></section>
@@ -339,30 +342,33 @@ footer{background:#fff;padding:80px 0 30px;border-top:1px solid var(--blue1)}
 <!-- BOOKING -->
 <section class="book" id="yozilish">
   <div class="vid"><video autoplay muted loop playsinline poster="video/asboblar.jpg" src="video/asboblar.mp4"></video></div>
-  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Rahmat! Administrator bog\'lanadi';">
-    <div class="eyebrow">Birinchi qadam</div>
+  <form id="lead" novalidate>
+    <div class="eyebrow">Birinchi qadam · bepul</div>
     <h2>Konsultatsiyaga<br>yozilish</h2>
-    <p class="sub">Administrator 15 daqiqa ichida qo'ng'iroq qiladi.</p>
-    <div class="inc"><div><b>01</b>3D tahlil</div><div><b>02</b>Fotoprotokol</div></div>
-    <div class="f"><label>Ismingiz</label><input placeholder="Ism"></div>
-    <div class="f"><label>Telefon</label><input placeholder="+998 __ ___ __ __"></div>
-    <div class="f"><label>Qaysi muolaja</label><select><option>Breket</option><option>Vinir</option><option>Sirkoniy toj</option><option>Bilmayman — maslahat kerak</option></select></div>
-    <div class="f"><label>Shahar</label><select><option>Toshkent</option><option>Qo'qon</option><option>Boshqa viloyat</option></select></div>
-    <button class="btn" style="border:0;cursor:pointer;width:100%;padding:17px">Yuborish</button>
+    <p class="sub">Raqamingizni qoldiring, administrator qo'ng'iroq qilib, qulay vaqtni kelishadi.</p>
+    <div class="inc"><div><b>01</b>Shifokor ko'rigi</div><div><b>02</b>Savollaringizga javob</div></div>
+    <div class="f"><label for="l-name">Ismingiz</label><input id="l-name" name="name" placeholder="Ism" autocomplete="name" maxlength="60" required></div>
+    <div class="f"><label for="l-phone">Telefon</label><input id="l-phone" name="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel" maxlength="24" required></div>
+    <div class="f"><label for="l-service">Qaysi muolaja</label><select id="l-service" name="service"><option>Breket</option><option>Vinir</option><option>Sirkoniy toj</option><option value="Bilmayman, maslahat kerak">Bilmayman — maslahat kerak</option></select></div>
+    <div class="f"><label for="l-city">Qayerda yashaysiz</label><select id="l-city" name="city"><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Boshqa viloyat</option></select></div>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="msg" id="l-msg" role="alert"></p>
+    <button class="btn" type="submit" style="border:0;cursor:pointer;width:100%;padding:17px">Yuborish</button>
+    <p class="note">«Yuborish»ni bossangiz, klinika siz bilan bog'lanishi uchun ism va telefoningiz saqlanishiga rozilik bildirasiz.</p>
   </form>
+  <div class="done" id="l-done" tabindex="-1" hidden><div class="eyebrow">Qabul qilindi</div><h2>Rahmat, <span></span>!</h2><p class="sub">Administrator siz bilan bog'lanadi. Shoshilinch bo'lsa, o'zingiz qo'ng'iroq qiling: <a href="tel:+998880030330">+998 88 003 03 30</a></p></div>
 </section>
 
 <footer><div class="wrap">
   <div class="fgrid">
     <div><a class="logo" href="#"><span class="mono">NZ</span><span class="logo-t">Negina Zufarova<small>Ortodont · Dentista</small></span></a></div>
-    <div><h4>Manzil</h4><p>Zulfiya Xonim ko'chasi 24,<br>Shayxontohur tumani, Toshkent <span class="check">Tashkent City?</span></p></div>
-    <div><h4>Aloqa</h4><a href="#">+998 88 003 03 30 <span class="check">qaysi raqam?</span></a><a href="#">+998 90 186 55 05</a><a href="#">Instagram · @negina_dentista</a></div>
+    <div><h4>Manzil</h4><p>Zulfiya Xonim ko'chasi 24,<br>Shayxontohur tumani, Toshkent</p></div>
+    <div><h4>Aloqa</h4><a href="tel:+998880030330">+998 88 003 03 30</a><a href="tel:+998901865505">+998 90 186 55 05</a><a href="https://www.instagram.com/negina_dentista/" target="_blank" rel="noopener">Instagram · @negina_dentista</a></div>
     <div><h4>Bo'limlar</h4><a href="#natijalar">Natijalar</a><a href="#muolajalar">Muolajalar</a><a href="#klinika">Klinika</a><a href="#yozilish">Yozilish</a></div>
   </div>
-  <div class="copy"><span>© 2026 Dr. Negina Zufarova · Dentista</span><span>UZ · RU</span></div>
+  <div class="copy"><span>© 2026 Dr. Negina Zufarova · Dentista</span></div>
 </div></footer>
 
-<button class="toggle" onclick="document.body.classList.toggle('clean');this.textContent=document.body.classList.contains('clean')?'Belgilarni ko\'rsatish':'Toza ko\'rinish'">Toza ko'rinish</button>
 <script>
 /* Hero: breket qo'yilib, tishlar tekislanadigan 12 soniyalik loop */
 (function(){
@@ -453,5 +459,6 @@ addEventListener('scroll',u,{passive:true});u();setTimeout(function(){b.classLis
 <script>document.querySelectorAll('.cmp input').forEach(function(i){var c=i.parentNode;function u(){c.style.setProperty('--x',i.value+'%')}i.addEventListener('input',u);
 var d=false;function m(e){var r=c.getBoundingClientRect();i.value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));u();}
 c.addEventListener('pointerdown',function(e){d=true;m(e);});addEventListener('pointermove',function(e){if(d)m(e)});addEventListener('pointerup',function(){d=false});addEventListener('pointercancel',function(){d=false});});</script>
+<script src="lead.js" defer></script>
 </body>
 </html>
